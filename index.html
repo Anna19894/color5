@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вязальный Гороскоп для Водолея</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+font-family: Georgia, serif;
+background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 50%, #ede9fe 100%);
+min-height: 100vh;
+padding: 20px;
+}
+.container {
+max-width: 1200px;
+margin: 0 auto;
+}
+.header {
+text-align: center;
+margin-bottom: 40px;
+}
+.badge {
+display: inline-block;
+background: rgba(255, 255, 255, 0.8);
+backdrop-filter: blur(10px);
+padding: 12px 32px;
+border-radius: 50px;
+border: 2px solid #7c3aed;
+margin-bottom: 20px;
+box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.badge-text {
+font-size: 14px;
+font-weight: 600;
+color: #5b21b6;
+}
+h1 {
+font-size: 48px;
+font-weight: bold;
+background: linear-gradient(to right, #6366f1, #8b5cf6);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+margin-bottom: 15px;
+}
+.subtitle {
+color: #5b21b6;
+font-size: 18px;
+}
+.cards-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+gap: 24px;
+margin-bottom: 24px;
+}
+.card {
+padding: 24px;
+border-radius: 16px;
+border: 2px solid #8b5cf6;
+box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+cursor: pointer;
+transition: all 0.3s ease;
+position: relative;
+overflow: hidden;
+}
+.card:hover {
+transform: scale(1.05);
+box-shadow: 0 20px 25px rgba(0, 0, 0, 0.15);
+}
+.card-sky {
+background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+}
+.card-indigo {
+background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+}
+.card-violet {
+background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+}
+.card-cyan {
+background: linear-gradient(135deg, #cffafe 0%, #a5f3fc 100%);
+}
+.card-purple {
+background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+}
+.card-blue {
+background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+}
+.icon-wrapper {
+width: 64px;
+height: 64px;
+background: rgba(255, 255, 255, 0.6);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+margin-bottom: 16px;
+box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.icon {
+width: 36px;
+height: 36px;
+stroke: #5b21b6;
+stroke-width: 2;
+fill: none;
+}
+.card-title {
+font-size: 20px;
+font-weight: bold;
+color: #5b21b6;
+}
+.modal {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0, 0, 0, 0.7);
+z-index: 1000;
+overflow-y: auto;
+padding: 20px;
+}
+.modal.active {
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.modal-content {
+background: linear-gradient(135deg, #faf5ff 0%, #ede9fe 100%);
+border-radius: 16px;
+max-width: 800px;
+width: 100%;
+max-height: 90vh;
+overflow-y: auto;
+border: 4px solid #8b5cf6;
+box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+}
+.modal-header {
+background: linear-gradient(to right, #6366f1, #8b5cf6);
+padding: 24px;
+border-radius: 12px 12px 0 0;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+.modal-header-left {
+display: flex;
+align-items: center;
+gap: 16px;
+}
+.modal-icon-wrapper {
+width: 56px;
+height: 56px;
+background: rgba(255, 255, 255, 0.3);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.modal-icon {
+width: 32px;
+height: 32px;
+stroke: white;
+stroke-width: 2;
+fill: none;
+}
+.modal-title {
+font-size: 28px;
+font-weight: bold;
+color: white;
+}
+.close-btn {
+background: rgba(255, 255, 255, 0.2);
+border: none;
+color: white;
+width: 40px;
+height: 40px;
+border-radius: 50%;
+font-size: 24px;
+cursor: pointer;
+transition: all 0.3s ease;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.close-btn:hover {
+background: rgba(255, 255, 255, 0.3);
+}
+.modal-body {
+padding: 24px;
+}
+.info-box {
+padding: 16px;
+border-radius: 12px;
+margin-bottom: 16px;
+border: 2px solid;
+}
+.info-box-sky {
+background: #e0f2fe;
+border-color: #bae6fd;
+}
+.info-box-indigo {
+background: #e0e7ff;
+border-color: #c7d2fe;
+}
+.info-box-violet {
+background: #ede9fe;
+border-color: #ddd6fe;
+}
+.info-box-cyan {
+background: #cffafe;
+border-color: #a5f3fc;
+}
+.info-box-purple {
+background: #f3e8ff;
+border-color: #e9d5ff;
+}
+.info-box h4 {
+font-weight: bold;
+margin-bottom: 8px;
+font-size: 18px;
+}
+.info-box p {
+line-height: 1.6;
+color: #374151;
+}
+.white-box {
+background: white;
+padding: 20px;
+border-radius: 12px;
+margin-bottom: 16px;
+box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.white-box h4 {
+font-weight: bold;
+color: #5b21b6;
+margin-bottom: 12px;
+font-size: 18px;
+}
+.white-box p {
+color: #4b5563;
+line-height: 1.6;
+margin-bottom: 12px;
+}
+.white-box .tip {
+font-size: 14px;
+font-weight: 600;
+color: #0891b2;
+}
+.color-palette {
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+.color-item {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.color-swatch {
+width: 48px;
+height: 48px;
+border-radius: 8px;
+box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+flex-shrink: 0;
+}
+.color-lavender {
+background: linear-gradient(135deg, #c7d2fe 0%, #a5b4fc 100%);
+}
+.color-silver {
+background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%);
+}
+.color-mint {
+background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+}
+.color-white {
+background: #fafafa;
+border: 2px solid #d1d5db;
+}
+.color-wormwood {
+    background: linear-gradient(135deg, #bfcfb8 0%, #9db09a 100%);
+}
+.color-info p {
+margin: 0;
+}
+.color-name {
+font-weight: bold;
+color: #1f2937;
+}
+.color-desc {
+font-size: 14px;
+color: #6b7280;
+}
+.gradient-box {
+background: linear-gradient(to right, #e0f2fe, #ede9fe);
+padding: 20px;
+border-radius: 12px;
+margin-bottom: 16px;
+}
+.music-list {
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+.music-item {
+background: white;
+padding: 16px;
+border-radius: 8px;
+box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+transition: all 0.3s ease;
+}
+.music-item:hover {
+box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+.music-item h5 {
+font-weight: bold;
+color: #1f2937;
+margin-bottom: 8px;
+}
+.music-item ul {
+list-style: none;
+font-size: 14px;
+color: #4b5563;
+line-height: 1.8;
+}
+.footer {
+text-align: center;
+margin-top: 48px;
+}
+.footer-box {
+background: rgba(255, 255, 255, 0.5);
+backdrop-filter: blur(10px);
+border-radius: 16px;
+padding: 24px;
+border: 2px solid #8b5cf6;
+box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+.footer-title {
+font-weight: bold;
+font-size: 18px;
+color: #5b21b6;
+margin-bottom: 8px;
+}
+.footer-subtitle {
+font-size: 14px;
+color: #6d28d9;
+margin-bottom: 16px;
+}
+.footer-copyright {
+font-size: 12px;
+color: #7c3aed;
+}
+@media (max-width: 768px) {
+h1 {
+font-size: 32px;
+}
+.cards-grid {
+grid-template-columns: 1fr;
+}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<div class="badge">
+<span class="badge-text">ВОДОЛЕЙ • ПОЛЫНЬ • СПИЦЫ • ДОМ И ДЕТИ</span>
+</div>
+<h1>Твой Вязальный Расклад</h1>
+<p class="subtitle">Персональный гороскоп от звёзд и петель</p>
+</div>
+<div class="cards-grid">
+<div class="card card-sky" onclick="openModal('project')">
+<div class="icon-wrapper">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+<polyline points="9 22 9 12 15 12 15 22"/>
+</svg>
+</div>
+<h3 class="card-title">Идеальный проект на осень</h3>
+</div>
+<div class="card card-indigo" onclick="openModal('pattern')">
+<div class="icon-wrapper">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+</svg>
+</div>
+<h3 class="card-title">Узор для тебя</h3>
+</div>
+<div class="card card-violet" onclick="openModal('colors')">
+<div class="icon-wrapper">
+<svg class="icon" viewBox="0 0 24 24">
+<circle cx="13.5" cy="6.5" r=".5"/>
+<circle cx="17.5" cy="10.5" r=".5"/>
+<circle cx="8.5" cy="7.5" r=".5"/>
+<circle cx="6.5" cy="11.5" r=".5"/>
+<path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.21-.64-1.67-.08-.09-.13-.21-.13-.33 0-.28.22-.5.5-.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9z"/>
+</svg>
+</div>
+<h3 class="card-title">Цветовая гамма от звёзд</h3>
+</div>
+<div class="card card-cyan" onclick="openModal('prediction')">
+<div class="icon-wrapper">
+<svg class="icon" viewBox="0 0 24 24">
+<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+<line x1="16" y1="2" x2="16" y2="6"/>
+<line x1="8" y1="2" x2="8" y2="6"/>
+<line x1="3" y1="10" x2="21" y2="10"/>
+</svg>
+</div>
+<h3 class="card-title">Предсказание до НГ</h3>
+</div>
+<div class="card card-purple" onclick="openModal('music')">
+<div class="icon-wrapper">
+<svg class="icon" viewBox="0 0 24 24">
+<path d="M9 18V5l12-2v13"/>
+<circle cx="6" cy="18" r="3"/>
+<circle cx="18" cy="16" r="3"/>
+</svg>
+</div>
+<h3 class="card-title">Плейлист для вязания</h3>
+</div>
+<div class="card card-blue" onclick="openModal('designer')">
+<div class="icon-wrapper">
+<svg class="icon" viewBox="0 0 24 24">
+<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+</svg>
+</div>
+<h3 class="card-title">Совет от дизайнера</h3>
+</div>
+</div>
+<div class="footer">
+<div class="footer-box">
+<p class="footer-title">Пусть каждая петля приносит радость!</p>
+<p class="footer-subtitle">Ваша инновационная энергия создаёт уникальные вещи</p>
+<div class="footer-copyright">© Вязать здорово | Магия узора | 2025</div>
+</div>
+</div>
+</div>
+
+<!-- Modal Project -->
+<div id="modalProject" class="modal">
+<div class="modal-content">
+<div class="modal-header">
+<div class="modal-header-left">
+<div class="modal-icon-wrapper">
+<svg class="modal-icon" viewBox="0 0 24 24">
+<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+<polyline points="9 22 9 12 15 12 15 22"/>
+</svg>
+</div>
+<h3 class="modal-title">Идеальный проект на осень</h3>
+</div>
+<button class="close-btn" onclick="closeModal('project')">×</button>
+</div>
+<div class="modal-body">
+<div class="info-box info-box-sky">
+<h4 style="color: #0369a1;">Для творческого Водолея</h4>
+<p style="color: #0c4a6e;">Ваша воздушная натура тянется к проектам, которые сочетают практичность и оригинальность! Полынь — растение мудрости и защиты — вдохновляет на создание уютных вещей для дома и близких.</p>
+</div>
+<div class="white-box">
+<h4>Уютный плед для гостиной</h4>
+<p>Свяжите спицами воздушный плед размером 130×170 см в лавандовых и серебристо-серых тонах. Используйте простые, но необычные узоры — ажурные дорожки или геометрические мотивы.</p>
+<p class="tip">Совет: выбирайте пряжу средней толщины (250-300 м/100 г) — проект будет двигаться быстро, но результат порадует качеством!</p>
+</div>
+<div class="white-box">
+<h4>Детские вещи с душой</h4>
+<p>Набор для малыша: мягкий кардиган с необычными пуговицами, шапочка с ушками и пинетки. Водолеи умеют делать детские вещи не приторно-милыми, а стильными и удобными!</p>
+<p class="tip">Используйте гипоаллергенную пряжу: Baby Wool, Alize Baby Best или Pekhorka Детская новинка</p>
+</div>
+<div class="white-box">
+<h4>Декоративные подушки</h4>
+<p>2-3 подушки разных размеров (40×40, 50×50 см) в технике косы или рельефных узоров. Мятные и лавандовые акценты освежат любой интерьер!</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Modal Pattern -->
+<div id="modalPattern" class="modal">
+<div class="modal-content">
+<div class="modal-header">
+<div class="modal-header-left">
+<div class="modal-icon-wrapper">
+<svg class="modal-icon" viewBox="0 0 24 24">
+<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+</svg>
+</div>
+<h3 class="modal-title">Узор для тебя</h3>
+</div>
+<button class="close-btn" onclick="closeModal('pattern')">×</button>
+</div>
+<div class="modal-body">
+<div class="info-box info-box-indigo">
+<h4 style="color: #4338ca;">Узоры для инноватора</h4>
+<p style="color: #4f46e5;">Водолеи любят необычное! Ваши узоры должны быть нестандартными, с характером, но не перегруженными.</p>
+</div>
+<div class="white-box">
+<h4>Воздушные косы</h4>
+<p>Ажурные косы на фоне лицевой глади — классика, которая у Водолея получается особенно легкой и воздушной. Идеально для пледов и кардиганов.</p>
+<p style="font-size: 14px; color: #6366f1; font-style: italic;">Символизирует свободу мысли Водолея</p>
+</div>
+<div class="white-box">
+<h4>Геометрические мотивы</h4>
+<p>Треугольники, зигзаги, ромбы — но не в мозаичной технике крючком, а спицами в технике интарсия или жаккард. Современно и стильно!</p>
+<p style="font-size: 14px; color: #6366f1; font-style: italic;">Отражает вашу прогрессивность</p>
+</div>
+<div class="white-box">
+<h4>Звездная россыпь</h4>
+<p>Мелкий повторяющийся узор "звездочки" или "шишечки" на детских вещах. Создает нежную текстуру и выглядит мило без излишней приторности.</p>
+<p class="tip">Для детских вещей: узор "рис" (жемчужная вязка) — практично и красиво!</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Modal Colors -->
+<div id="modalColors" class="modal">
+<div class="modal-content">
+<div class="modal-header">
+<div class="modal-header-left">
+<div class="modal-icon-wrapper">
+<svg class="modal-icon" viewBox="0 0 24 24">
+<circle cx="13.5" cy="6.5" r=".5"/>
+<circle cx="17.5" cy="10.5" r=".5"/>
+<circle cx="8.5" cy="7.5" r=".5"/>
+<circle cx="6.5" cy="11.5" r=".5"/>
+<path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.21-.64-1.67-.08-.09-.13-.21-.13-.33 0-.28.22-.5.5-.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9z"/>
+</svg>
+</div>
+<h3 class="modal-title">Цветовая гамма от звёзд</h3>
+</div>
+<button class="close-btn" onclick="closeModal('colors')">×</button>
+</div>
+<div class="modal-body">
+<div class="info-box info-box-violet">
+<h4 style="color: #7c3aed;">Полынь — твой оберег</h4>
+<p style="color: #8b5cf6;">Полынь ассоциируется с серебристыми и лавандовыми оттенками — именно они приносят Водолею гармонию и вдохновение в творчестве.</p>
+</div>
+<div class="white-box">
+<h4>Идеальные сочетания</h4>
+<div class="color-palette">
+<div class="color-item">
+<div class="color-swatch color-lavender"></div>
+<div class="color-info">
+<p class="color-name">Лавандовый базовый</p>
+<p class="color-desc">Основной цвет (50%)</p>
+</div>
+</div>
+<div class="color-item">
+<div class="color-swatch color-silver"></div>
+<div class="color-info">
+<p class="color-name">Серебристо-серый</p>
+<p class="color-desc">Компаньон (30%)</p>
+</div>
+</div>
+<div class="color-item">
+<div class="color-swatch color-mint"></div>
+<div class="color-info">
+<p class="color-name">Мятный</p>
+<p class="color-desc">Акценты (15%)</p>
+</div>
+</div>
+<div class="color-item">
+<div class="color-swatch color-white"></div>
+<div class="color-info">
+<p class="color-name">Белоснежный</p>
+<p class="color-desc">Свежесть (5%)</p>
+</div>
+</div>
+<div class="color-item">
+    <div class="color-swatch color-wormwood"></div>
+    <div class="color-info">
+        <p class="color-name">Полынь</p>
+        <p class="color-desc">Оберег и мудрость (10%)</p>
+    </div>
+</div>
+</div>
+</div>
+<div class="gradient-box">
+<h4 style="color: #5b21b6; margin-bottom: 8px;">Пряжа для Водолея</h4>
+<p style="color: #1f2937; margin-bottom: 8px;"><strong>Для пледов:</strong> Пехорка Австралийский меринос, Drops Nepal, Alize Lanagold</p>
+<p style="color: #1f2937; margin-bottom: 8px;"><strong>Для детских вещей:</strong> Пехорка Детская новинка, Alize Baby Wool, YarnArt Baby</p>
+<p style="color: #1f2937;"><strong>Для подушек:</strong> Толстая пряжа Alize Lanagold Plus, Nako Arctic</p>
+</div>
+<div class="white-box">
+<h4>Цветовые комбинации</h4>
+<p><strong>Для дома:</strong> Лавандовый + серый + полынь + белый — спокойная, природная гамма с защитной энергией</p>
+<p><strong>Для детских вещей:</strong> Мятный + лавандовый + кремовый — нежно и свежо, подходит и мальчикам, и девочкам</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Modal Prediction -->
+<div id="modalPrediction" class="modal">
+<div class="modal-content">
+<div class="modal-header">
+<div class="modal-header-left">
+<div class="modal-icon-wrapper">
+<svg class="modal-icon" viewBox="0 0 24 24">
+<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+<line x1="16" y1="2" x2="16" y2="6"/>
+<line x1="8" y1="2" x2="8" y2="6"/>
+<line x1="3" y1="10" x2="21" y2="10"/>
+</svg>
+</div>
+<h3 class="modal-title">Предсказание до Нового года</h3>
+</div>
+<button class="close-btn" onclick="closeModal('prediction')">×</button>
+</div>
+<div class="modal-body">
+<div class="info-box info-box-cyan">
+<h4 style="color: #0891b2;">Что говорят звёзды?</h4>
+<p style="color: #0e7490;">Осень 2025 — время раскрыть ваш творческий потенциал через вязание! Спицы в руках Водолея творят настоящие чудеса.</p>
+</div>
+<div class="white-box">
+<h4>Октябрь-Ноябрь</h4>
+<p><strong>Первый месяц:</strong> Вдохновение на пике! Начнёте несколько проектов одновременно (это нормально для Водолея). Свяжете 2-3 детские вещи или половину пледа.</p>
+<p style="font-size: 14px; color: #059669;">Звёзды советуют: не бойтесь экспериментировать с узорами, ваша интуиция не подведёт!</p>
+</div>
+<div class="white-box">
+<h4>Декабрь</h4>
+<p><strong>Финишная прямая:</strong> Уран (ваша планета) даёт силы завершить начатое. К 25 декабря ваш дом преобразится благодаря вязаным шедеврам!</p>
+<p style="font-size: 14px; color: #2563eb;">Бонус: детские вещи станут самыми желанными подарками среди молодых родителей в вашем окружении</p>
+</div>
+<div style="background: linear-gradient(to right, #ede9fe, #ddd6fe); padding: 20px; border-radius: 12px; margin-bottom: 16px;">
+<h4 style="color: #7c3aed; margin-bottom: 8px;">Магическое предсказание</h4>
+<p style="color: #8b5cf6; font-style: italic;">"К Новому году ваши вязаные вещи наполнят дом особым уютом. Энергия полыни, вложенная в каждую петлю, будет защищать ваших близких весь следующий год!"</p>
+</div>
+<div style="background: #e0f2fe; padding: 16px; border-radius: 12px; border: 2px solid #bae6fd;">
+<p style="color: #0369a1; font-weight: 600; text-align: center;">Ваш счастливый день для вязания: <span style="color: #0c4a6e;">суббота</span></p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Modal Music -->
+<div id="modalMusic" class="modal">
+<div class="modal-content">
+<div class="modal-header">
+<div class="modal-header-left">
+<div class="modal-icon-wrapper">
+<svg class="modal-icon" viewBox="0 0 24 24">
+<path d="M9 18V5l12-2v13"/>
+<circle cx="6" cy="18" r="3"/>
+<circle cx="18" cy="16" r="3"/>
+</svg>
+</div>
+<h3 class="modal-title">Плейлист для вязания</h3>
+</div>
+<button class="close-btn" onclick="closeModal('music')">×</button>
+</div>
+<div class="modal-body">
+<div class="info-box info-box-purple">
+<h4 style="color: #7c3aed;">Музыка для свободолюбивого Водолея</h4>
+<p style="color: #8b5cf6;">Вам нужна музыка, которая не ограничивает, а вдохновляет! Эклектичная, необычная, атмосферная.</p>
+</div>
+<div class="music-list">
+<div class="music-item">
+<h5>Для начала проекта (вдохновение)</h5>
+<ul>
+<li>• Björk — Jóga, Human Behaviour</li>
+<li>• Radiohead — No Surprises, Karma Police</li>
+<li>• Portishead — Glory Box, Roads</li>
+<li>• Massive Attack — Teardrop</li>
+<li>• FKA twigs — Cellophane</li>
+</ul>
+</div>
+<div class="music-item">
+<h5>Для процесса (концентрация + медитация)</h5>
+<ul>
+<li>• Sigur Rós — Hoppípolla, Svefn-g-englar</li>
+<li>• Ólafur Arnalds — Saman, Near Light</li>
+<li>• Nils Frahm — Says, Hammers</li>
+<li>• Max Richter — On the Nature of Daylight</li>
+<li>• Kiasmos — Looped, Thrown</li>
+</ul>
+</div>
+<div class="music-item">
+<h5>Для детских вещей (нежность)</h5>
+<ul>
+<li>• Sufjan Stevens — Mystery of Love</li>
+<li>• Iron & Wine — Naked As We Came</li>
+<li>• José González — Crosses</li>
+<li>• Bon Iver — Holocene</li>
+<li>• The Cinematic Orchestra — To Build a Home</li>
+</ul>
+</div>
+<div class="music-item">
+<h5>Электроника и амбиент</h5>
+<ul>
+<li>• Boards of Canada — Dayvan Cowboy</li>
+<li>• Tycho — Awake, A Walk</li>
+<li>• Bonobo — Kiara, Kerala</li>
+<li>• Moderat — A New Error</li>
+<li>• Jon Hopkins — Open Eye Signal</li>
+</ul>
+</div>
+<div class="music-item">
+<h5>Русская инди-сцена</h5>
+<ul>
+<li>• Сансара — Я не вернусь</li>
+<li>• Аигел — Татарин, Пыяла</li>
+<li>• Альянс — На заре</li>
+<li>• Shortparis — Страшно</li>
+<li>• Motorama — Alps</li>
+</ul>
+</div>
+<div class="music-item">
+<h5>Когда нужна энергия</h5>
+<ul>
+<li>• Alt-J — Breezeblocks</li>
+<li>• Glass Animals — Heat Waves</li>
+<li>• MGMT — Electric Feel</li>
+<li>• Tame Impala — The Less I Know The Better</li>
+<li>• M83 — Midnight City</li>
+</ul>
+</div>
+</div>
+<div style="background: linear-gradient(to right, #e0f2fe, #ede9fe); padding: 16px; border-radius: 12px; margin-top: 16px;">
+<p style="color: #5b21b6; font-weight: 600;">Совет: Водолеям идеально подходят длинные плейлисты на 3-4 часа — один раз включил и погрузился в процесс!</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Modal Designer -->
+<div id="modalDesigner" class="modal">
+<div class="modal-content">
+<div class="modal-header">
+<div class="modal-header-left">
+<div class="modal-icon-wrapper">
+<svg class="modal-icon" viewBox="0 0 24 24">
+<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+</svg>
+</div>
+<h3 class="modal-title">Совет от дизайнера</h3>
+</div>
+<button class="close-btn" onclick="closeModal('designer')">×</button>
+</div>
+<div class="modal-body">
+<div style="background: linear-gradient(to right, #ede9fe, #ddd6fe); padding: 16px; border-radius: 12px; margin-bottom: 16px;">
+<p style="color: #7c3aed; font-weight: 600; font-size: 18px; margin-bottom: 8px;">Анна Алёшенькина, дизайнер интерьеров</p>
+<p style="color: #8b5cf6; font-style: italic; font-size: 14px;">Специализация: вязаный текстиль в современном интерьере</p>
+</div>
+<div class="white-box">
+<h4 style="color: #0891b2;">Лавандовый — цвет будущего</h4>
+<p style="margin-bottom: 12px;">"Лавандовый и серебристо-серый — это сочетание, которое никогда не устареет. Для Водолея, живущего на шаг впереди трендов, эта гамма идеальна. Она одновременно спокойная и прогрессивная."</p>
+<p>Добавьте к вязаным вещам в лавандовых тонах металлические акценты (серебро, хром), стеклянные поверхности и живые растения — получите интерьер в скандинавском стиле с изюминкой!</p>
+</div>
+<div class="white-box">
+<h4 style="color: #0891b2;">Спицы дают глубину</h4>
+<p style="margin-bottom: 12px;">"Вязание спицами создаёт более плотную, структурную текстуру по сравнению с крючком. Рельефные узоры — косы, жгуты, ромбы — на лавандовой пряже выглядят как скульптурный элемент!"</p>
+<div style="background: #e0f2fe; padding: 12px; border-radius: 8px;">
+<p style="color: #0369a1; font-weight: 600; font-size: 14px;">Профи-совет: накиньте вязаный плед на современное кресло с металлическим каркасом — контраст тепла и прохлады создаст идеальный баланс!</p>
+</div>
+</div>
+<div class="white-box">
+<h4 style="color: #0891b2;">Расстановка акцентов</h4>
+<ul style="list-style: none; color: #4b5563; line-height: 2;">
+<li><span style="color: #0891b2;">▸</span> <strong>Гостиная:</strong> Плед на диване + 1-2 подушки разных размеров</li>
+<li><span style="color: #0891b2;">▸</span> <strong>Детская:</strong> Вязаный плед в кроватку или коляску — практично и красиво</li>
+<li><span style="color: #0891b2;">▸</span> <strong>Спальня:</strong> Покрывало в ногах кровати или вязаная дорожка</li>
+<li><span style="color: #0891b2;">▸</span> <strong>Балкон/лоджия:</strong> Подушки на кресло — создайте уютный уголок для чтения</li>
+</ul>
+</div>
+<div class="white-box">
+<h4 style="color: #0891b2;">Детские вещи как арт-объект</h4>
+<p style="margin-bottom: 12px;">"Водолеи умеют делать детскую одежду не приторной, а стильной. Кардиганы в лавандово-мятной гамме, шапочки с геометрическими узорами — это не просто вещи, а мини-произведения искусства!"</p>
+<p>Такие вещи хочется сохранить и передать следующему поколению. Используйте качественную пряжу — она стоит своих денег.</p>
+</div>
+<div style="background: linear-gradient(to right, #e0f2fe, #ede9fe); padding: 16px; border-radius: 12px; border: 2px solid #a5b4fc;">
+<p style="color: #5b21b6; font-weight: bold; text-align: center;">"Вяжите с осознанием: ваши руки создают не просто вещи, а энергетические обереги для дома и близких!" — Анна А.</p>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+function playSound() {
+try {
+const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+const oscillator = audioContext.createOscillator();
+const gainNode = audioContext.createGain();
+oscillator.connect(gainNode);
+gainNode.connect(audioContext.destination);
+oscillator.frequency.value = 432; // Космическая частота для Водолея
+oscillator.type = 'sine';
+gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+oscillator.start(audioContext.currentTime);
+oscillator.stop(audioContext.currentTime + 0.5);
+} catch(e) {
+console.log('Audio not supported');
+}
+}
+
+function openModal(type) {
+playSound();
+const modalId = 'modal' + type.charAt(0).toUpperCase() + type.slice(1);
+document.getElementById(modalId).classList.add('active');
+document.body.style.overflow = 'hidden';
+}
+
+function closeModal(type) {
+playSound();
+const modalId = 'modal' + type.charAt(0).toUpperCase() + type.slice(1);
+document.getElementById(modalId).classList.remove('active');
+document.body.style.overflow = 'auto';
+}
+
+// Закрытие модального окна при клике вне его
+window.onclick = function(event) {
+if (event.target.classList.contains('modal')) {
+event.target.classList.remove('active');
+document.body.style.overflow = 'auto';
+}
+}
+</script>
+</body>
+</html>
